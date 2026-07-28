@@ -1,0 +1,30 @@
+seed: 42
+
+date_range:
+  start: "2024-07-01"
+  end: "2025-07-01"
+
+volumes:
+  ope_conductores: 500
+  cli_remitentes: 200
+  geo_zonas: 300
+  tms_envios: 2000000
+  gps_rutas: 100000
+  cal_destinatarios: 300000
+  dir_novedades: 150000
+
+null_rate: 0.05
+
+output:
+  path: "./output"
+  formats:
+    - csv
+    - parquet
+    - json   # applied to cal_destinatarios and dir_novedades
+
+database:
+  host: "postgres"
+  port: 5432
+  name: "logitrack_db"
+  user: "logitrack"
+  schema: "raw"

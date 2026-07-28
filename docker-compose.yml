@@ -1,0 +1,56 @@
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: logitrack_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       logitrack_db
+      POSTGRES_USER:     logitrack
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logitrack -d logitrack_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  data-generation:
+    build:
+      context: ./data-generation
+      dockerfile: Dockerfile
+    container_name: logitrack_datagen
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST:           postgres
+      DB_PORT:           5432
+      DB_NAME:           logitrack_db
+      DB_USER:           logitrack
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./data-generation/output:/app/output
+    restart: "no"
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: logitrack_pgadmin
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  pgadmin_data:
