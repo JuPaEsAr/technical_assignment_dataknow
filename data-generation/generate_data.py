@@ -10,7 +10,6 @@ INTENTIONAL ANOMALIES (documented for pipeline detection):
 """
 
 import hashlib
-import json
 import os
 import sys
 from pathlib import Path
@@ -441,11 +440,10 @@ def save_table(df: pd.DataFrame, name: str, formats: list[str]):
         path.mkdir(parents=True, exist_ok=True)
         if fmt == "csv":
             df.to_csv(path / f"{name}.csv", index=False)
-        elif fmt == "parquet":
+        else:
             df.to_parquet(path / f"{name}.parquet", index=False, engine="pyarrow")
-        elif fmt == "json":
-            df.to_json(path / f"{name}.json", orient="records", lines=True, date_format="iso")
-    print(f"    Saved {name}: {len(df):,} rows → {formats}")
+
+    print(f"Saved {name}: {len(df):,} rows → {formats}")
 
 
 # ─── Main ─────────────────────────────────────────────────────────────────────
