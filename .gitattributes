@@ -1,0 +1,7 @@
+# Force LF for shell scripts and other Unix-only files
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.sql       text eol=lf
+
+# Auto-detect everything else
+*           text=auto
