@@ -1,6 +1,28 @@
-# LogiTrack Infrastructure (Terraform) — Generic Dev/Prod
+# Fase 2 — Infraestructura como Código (IaC)
 
-Infraestructura como código mínima para un entorno genérico en Azure. Todos los recursos exponen endpoint público (sin Private Endpoints) y sin alta disponibilidad, pensado para ser simple y barato de levantar/destruir. Soporta dos entornos (`dev`, `prod`) mediante archivos de variables y backend remoto separados.
+Aprovisionamiento completo de la infraestructura Azure para LogiTrack mediante **Terraform** (provider `azurerm ~> 4.0`). Todos los recursos exponen endpoint público (sin Private Endpoints), pensado para un entorno de desarrollo ágil y bajo costo. Soporta dos entornos (`dev` / `prod`) mediante archivos de variables y backend remoto separados.
+
+---
+
+## Evidencia del despliegue
+
+### Resource Group
+
+![Resource Group](../docs/screenshots/ResourceGroup.png)
+
+### Key Vault
+
+![Key Vault](../docs/screenshots/KeyVault.png)
+
+### PostgreSQL Flexible Server
+
+![PostgreSQL](../docs/screenshots/PostgreSQL.png)
+
+### Storage Account (ADLS Gen2)
+
+![Storage Account](../docs/screenshots/StorageAccount.png)
+
+---
 
 ## Arquitectura
 
