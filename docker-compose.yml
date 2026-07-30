@@ -51,6 +51,23 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
 
+  pipeline:
+    build:
+      context: ./pipeline
+      dockerfile: Dockerfile
+    container_name: logitrack_pipeline
+    environment:
+      AZURE_SUBSCRIPTION_ID:    ${AZURE_SUBSCRIPTION_ID}
+      AZURE_RESOURCE_GROUP:     ${AZURE_RESOURCE_GROUP:-rg-logitrack-dev}
+      ADF_NAME:                 ${ADF_NAME:-adf-logitrack-dev}
+      AZURE_STORAGE_ACCOUNT_NAME: ${AZURE_STORAGE_ACCOUNT_NAME:-stlogitrackdev27}
+      AZURE_LOCATION:           ${AZURE_LOCATION:-centralus}
+    volumes:
+      # AzureCliCredential reads the az login token cache from the host
+      # Must be read-write so az CLI can update az.sess on each invocation
+      - ${USERPROFILE}/.azure:/root/.azure
+    restart: "no"
+
 volumes:
   postgres_data:
   pgadmin_data:

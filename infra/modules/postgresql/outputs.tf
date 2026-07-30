@@ -18,8 +18,8 @@ output "fqdn" {
 }
 
 output "connection_string" {
-  description = "PostgreSQL connection string (for Key Vault)"
-  value       = "postgresql://${var.pg_admin_user}:${local.resolved_admin_password}@${azurerm_postgresql_flexible_server.main.fqdn}:5432/logitrack"
+  description = "PostgreSQL connection string in ADO.NET keyword-value format required by ADF linked service v1.0"
+  value       = "Server=${azurerm_postgresql_flexible_server.main.fqdn};Port=5432;Database=logitrack;User Id=${var.pg_admin_user};Password=${local.resolved_admin_password};SSL Mode=Require;"
   sensitive   = true
 }
 
